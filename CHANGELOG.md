@@ -1,3 +1,10 @@
+## [0.22.4] - 2026-12-27
+
+### Changed
+
+- Updated the dashboard to Next.js 16.5.3 and the packages that had critical or high advisories.
+
+
 ## [0.22.3] - 2026-10-12
 
 ### Changed
