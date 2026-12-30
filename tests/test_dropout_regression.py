@@ -113,3 +113,36 @@ def test_reweight_runs_with_realistic_scale_dropout() -> None:
         logger=logger,
     )
     assert np.all(np.isfinite(final_weights))
+
+
+@pytest.mark.parametrize(
+    "seed, target, training_estimate, expected_weight",
+    [
+        pytest.param(0, 2.0, 0.0, 2.0, id="dropped"),
+        pytest.param(1, 6.0, 4.0, 2.0 * np.exp(0.1), id="survivor"),
+    ],
+)
+def test_dense_weights_exclude_training_dropout(
+    seed: int, target: float, training_estimate: float, expected_weight: float
+) -> None:
+    """Only the survivor gets a first Adam step of +0.1 in log space."""
+    final_weights, _, history = reweight(
+        original_weights=np.array([2.0]),
+        estimate_function=lambda w: w,
+        targets_array=np.array([target]),
+        target_names=np.array(["total"]),
+        l0_lambda=0.0,
+        init_mean=0.999,
+        temperature=0.5,
+        regularize_with_l0=False,
+        dropout_rate=0.5,
+        epochs=1,
+        noise_level=0.0,
+        learning_rate=0.1,
+        device="cpu",
+        logger=logging.getLogger(__name__),
+        seed=seed,
+    )
+
+    assert history["estimate"].iloc[-1] == pytest.approx(training_estimate)
+    assert final_weights[0] == pytest.approx(expected_weight)
