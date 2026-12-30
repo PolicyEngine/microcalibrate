@@ -1,3 +1,10 @@
+## [0.22.5] - 2026-12-30
+
+### Fixed
+
+- Dense calibration now returns the learned weights after the final optimizer step without applying the last training dropout mask.
+
+
 ## [0.22.4] - 2026-12-27
 
 ### Changed

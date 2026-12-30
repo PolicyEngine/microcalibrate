@@ -1,6 +1,6 @@
 [project]
 name = "microcalibrate"
-version = "0.22.4"
+version = "0.22.5"
 description = "Calibrating microdata"
 readme = "README.md"
 authors = [
