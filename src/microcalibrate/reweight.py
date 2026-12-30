@@ -115,8 +115,10 @@ def reweight(
             matrix must use full-batch mode.
 
     Returns:
-        np.ndarray: Reweighted weights.
-        performance_df (pd.DataFrame): DataFrame containing the performance metrics over epochs.
+        np.ndarray: Dense weights after the last optimizer step, without dropout.
+        np.ndarray or None: Sparse weights if L0 regularization was enabled.
+        performance_df (pd.DataFrame): Dense training metrics computed before
+            each logged optimizer step, including any training dropout.
     """
     if csv_path is not None and not csv_path.endswith(".csv"):
         raise ValueError("csv_path must be a string ending with .csv")
@@ -313,7 +315,7 @@ def reweight(
         f"Dense reweighting completed. Final sample size: {len(weights)}"
     )
 
-    final_weights = torch.exp(weights_).detach().cpu().numpy()
+    final_weights = torch.exp(weights).detach().cpu().numpy()
 
     if regularize_with_l0:
         logger.info("Applying L0 regularization to the weights.")
